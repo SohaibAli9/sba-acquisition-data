@@ -1,26 +1,44 @@
-# SBA 7(a) business acquisition data
+# SBA 7(a) business acquisition data (SBA Deal Check)
 
-Four free CSV tables for buyers comparing SBA lenders. [SBA Deal Check](https://sbadealcheck.com/acquisition-data) maintains this independent analysis of [SBA public records](https://data.sba.gov/dataset/7a-504-foia).
+Four free aggregate CSV tables for business buyers, searchers, and researchers comparing SBA 7(a) acquisition lenders. Maintained by [SBA Deal Check (sbadealcheck.com)](https://sbadealcheck.com/acquisition-data) from official [SBA 7(a) FOIA public records](https://data.sba.gov/dataset/7a-504-foia).
 
-From October 1, 2024 through September 30, 2026, 891 lenders recorded 13,526 noncancelled change-of-ownership approvals. Of these, 8,228 (60.8%) were for $1 million or less. That cutoff refers to the loan amount. A buyer can pay a higher purchase price.
+From October 1, 2024 through September 30, 2026, 891 lenders recorded 13,526 noncancelled change-of-ownership approvals totaling $16.39 billion. Of these, 8,228 (60.8%) were for $1 million or less across 775 lenders (led by Huntington with 1,153 and Live Oak with 791). That cutoff refers to the gross loan amount; total business purchase price can be higher.
 
-| File | Rows | What it measures |
-| --- | ---: | --- |
-| [lenders.csv](lenders.csv) | 891 | Approvals and gross approved dollars by lender |
-| [small.csv](small.csv) | 775 | Same measures for loans of $1 million or less |
-| [states.csv](states.csv) | 53 | Approvals by project state or territory |
-| [industries.csv](industries.csv) | 41 | FY 2018 to FY 2021 approvals and reported charge-offs by industry for groups of at least 100 |
+| File | Rows | What it measures | Interactive view |
+| --- | ---: | --- | --- |
+| [lenders.csv](lenders.csv) | 891 | Approvals and gross approved dollars by lender | [National lender rankings](https://sbadealcheck.com/acquisition-data/lender-rankings) |
+| [small.csv](small.csv) | 775 | Same measures for loans of $1 million or less | [Small-deal lender table](https://sbadealcheck.com/acquisition-data#small) |
+| [states.csv](states.csv) | 53 | Approvals by project state or territory | [Approvals by state](https://sbadealcheck.com/acquisition-data/approvals-by-state) |
+| [industries.csv](industries.csv) | 41 | FY 2018 to FY 2021 approvals and reported charge-offs by 6-digit NAICS (n >= 100) | [Charge-offs by industry](https://sbadealcheck.com/acquisition-data/charge-offs-by-industry) |
 
-## How to use the tables
+## Interactive tools and MCP server
 
-Open a CSV in your spreadsheet and sort by approvals or approved dollars. For each industry, divide reported charge-offs by approvals to get the share reported charged off by the snapshot date. For a narrower comparison, the [lender finder](https://sbadealcheck.com/lenders) filters by state, industry and loan size. For example, [Texas HVAC and plumbing](https://sbadealcheck.com/lenders/hvac-texas) covers NAICS 238220.
+- [SBA 7(a) lender hubs by state](https://sbadealcheck.com/lenders/states) (Texas, Florida, California, Ohio, and all 53 project locations)
+- [Compare SBA lenders side by side by NAICS](https://sbadealcheck.com/lenders/compare)
+- [Pre-LOI SBA SOP 50 10 8.1 deal stress test](https://sbadealcheck.com/) and [FY 2027 guaranty fee calculator](https://sbadealcheck.com/sba-guaranty-fee-calculator)
+- [Free remote MCP server for AI assistants](https://sbadealcheck.com/mcp-guide) (Streamable HTTP, zero auth, endpoint `https://sbadealcheck.com/mcp`)
 
-## Source and limitations
+## Methodology, limitations, and license
 
-Snapshot dated September 30, 2026. We selected 7(a) change-of-ownership approvals and excluded cancellations. The recent tables include 2,413 commitments. Approval does not establish that a purchase closed. The three recent tables overlap, so do not sum them together. The industry file uses an older cohort to allow more time for outcomes to appear. Some records still have EXEMPT status. The historical shares cannot predict the outcome of an individual deal.
+Full methodology: [sbadealcheck.com/acquisition-data/methodology](https://sbadealcheck.com/acquisition-data/methodology).
 
-The files contain aggregates only. Run `python3 validate.py` from this directory to check the snapshot's columns, totals, dates and sample sizes. The checks compare the four published tables with each other. They do not reconstruct the SBA source files.
+- **Snapshot date:** September 30, 2026 (`asof_260930`).
+- **Filtering:** `BusinessAge = 'Change of Ownership'`, excluding `LoanStatus = 'CANCLD'`, positive `GrossApproval`, grouped by **project state**. The recent 24-month window includes 2,413 `COMMIT` records; approval does not establish closing.
+- **Seasoned charge-off denominator:** FY 2018 to FY 2021 change-of-ownership loans in `P I F`, `PIF`, `EXEMPT`, or `CHGOFF` status (20,546 loans nationwide; 8,898 remain `EXEMPT`). Cells with fewer than 10 loans are suppressed on market pages; `industries.csv` includes only industries with `n >= 100`.
+- **Verification:** Run `python3 validate.py` to check columns, totals, dates, and sample sizes across all four tables.
+- **License:** Underlying SBA files are U.S. Government Works. These aggregate CSV tables and `validate.py` are dedicated to the public domain under [CC0 1.0](LICENSE).
 
-## Citation
+## Cite this data
 
-SBA Deal Check, [SBA 7(a) business acquisition lending](https://sbadealcheck.com/acquisition-data#method), September 30, 2026 snapshot, based on SBA FOIA data. Independent project with no SBA affiliation.
+Plain text:
+> SBA Deal Check (sbadealcheck.com), "SBA 7(a) Business Acquisition Lending Aggregates (FY2025 to FY2026 Active Window & FY2018 to FY2021 Seasoned Cohort)", September 30, 2026 snapshot from data.sba.gov FOIA files. https://sbadealcheck.com/acquisition-data
+
+```bibtex
+@dataset{sbadealcheck_2026_sba7a,
+  author    = {{SBA Deal Check (sbadealcheck.com)}},
+  title     = {SBA 7(a) Business Acquisition Lending Aggregates (as of 2026-09-30)},
+  year      = {2026},
+  url       = {https://sbadealcheck.com/acquisition-data},
+  note      = {Derived from U.S. SBA 7(a) FOIA public records; CC0 1.0}
+}
+```
