@@ -28,17 +28,26 @@ Full methodology: [sbadealcheck.com/acquisition-data/methodology](https://sbadea
 - **Verification:** Run `python3 validate.py` to check columns, totals, dates, and sample sizes across all four tables.
 - **License:** Underlying SBA files are U.S. Government Works. These aggregate CSV tables and `validate.py` are dedicated to the public domain under [CC0 1.0](LICENSE).
 
+## Mirrors and DOI
+
+- **Zenodo (formal DOI):** [10.5281/zenodo.25167887](https://doi.org/10.5281/zenodo.25167887) ([record page](https://zenodo.org/records/25167887))
+- **Kaggle:** [sohaibali9/sba-7a-business-acquisition-lending-fy2025-26](https://www.kaggle.com/datasets/sohaibali9/sba-7a-business-acquisition-lending-fy2025-26)
+- **Hugging Face:** [SohaibAli/sba-7a-business-acquisition-lending](https://huggingface.co/datasets/SohaibAli/sba-7a-business-acquisition-lending)
+- **Canonical web catalog:** [sbadealcheck.com/acquisition-data](https://sbadealcheck.com/acquisition-data)
+
 ## Cite this data
 
 Plain text:
-> SBA Deal Check (sbadealcheck.com), "SBA 7(a) Business Acquisition Lending Aggregates (FY2025 to FY2026 Active Window & FY2018 to FY2021 Seasoned Cohort)", September 30, 2026 snapshot from data.sba.gov FOIA files. https://sbadealcheck.com/acquisition-data
+> SBA Deal Check (sbadealcheck.com), "SBA 7(a) Business Acquisition Lending Aggregates (FY2025 to FY2026 Active Window & FY2018 to FY2021 Seasoned Cohort)", September 30, 2026 snapshot from data.sba.gov FOIA files. DOI: 10.5281/zenodo.25167887. https://sbadealcheck.com/acquisition-data
 
 ```bibtex
 @dataset{sbadealcheck_2026_sba7a,
   author    = {{SBA Deal Check (sbadealcheck.com)}},
   title     = {SBA 7(a) Business Acquisition Lending Aggregates (as of 2026-09-30)},
   year      = {2026},
-  url       = {https://sbadealcheck.com/acquisition-data},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25167887},
+  url       = {https://doi.org/10.5281/zenodo.25167887},
   note      = {Derived from U.S. SBA 7(a) FOIA public records; CC0 1.0}
 }
 ```
