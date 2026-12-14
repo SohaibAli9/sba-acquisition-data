@@ -1,0 +1,88 @@
+{
+  "release_version": "2026.12.14-r2",
+  "foia_snapshot_date": "2026-09-30",
+  "license": "CC0-1.0",
+  "canonical_url": "https://sbadealcheck.com/acquisition-data",
+  "zenodo_doi_v1": "10.5281/zenodo.25167887",
+  "note": "Zenodo DOI 10.5281/zenodo.25167887 archives the initial 4-CSV release; release 2026.12.14-r2 adds loan-sizes.csv and state-charge-offs.csv.",
+  "files": [
+    {
+      "filename": "industries.csv",
+      "bytes": 3135,
+      "data_rows": 41,
+      "columns": [
+        "industry",
+        "approvals",
+        "reported_charge_offs",
+        "period",
+        "as_of"
+      ],
+      "sha256": "ada8f73eaa7966d842b11cb847065a717ebeaba431506d8ea8e569e316019b7f"
+    },
+    {
+      "filename": "lenders.csv",
+      "bytes": 65660,
+      "data_rows": 891,
+      "columns": [
+        "lender",
+        "approvals",
+        "approved_usd",
+        "period",
+        "as_of"
+      ],
+      "sha256": "b8577087e2d592af66dac414e50700c2d636721c398efd9f59c9e560428d8481"
+    },
+    {
+      "filename": "loan-sizes.csv",
+      "bytes": 369,
+      "data_rows": 4,
+      "columns": [
+        "loan_size_tier",
+        "approvals",
+        "approved_usd",
+        "period",
+        "as_of"
+      ],
+      "sha256": "f723a0e9e023a249eb2a506e2d3d635ee53781137cb63c2c9b56b07e4596eaac"
+    },
+    {
+      "filename": "small.csv",
+      "bytes": 56571,
+      "data_rows": 775,
+      "columns": [
+        "lender",
+        "approvals",
+        "approved_usd",
+        "period",
+        "as_of"
+      ],
+      "sha256": "6f1c607b716f052545a5c17588e3c71223516407886c7d34dd9d2b24f86dfa48"
+    },
+    {
+      "filename": "state-charge-offs.csv",
+      "bytes": 1886,
+      "data_rows": 52,
+      "columns": [
+        "state",
+        "approvals",
+        "reported_charge_offs",
+        "period",
+        "as_of"
+      ],
+      "sha256": "3de1a8185e6eb45e510fe3d1739ed28de14156b44bd7b1bee2e1657f6a24c6d1"
+    },
+    {
+      "filename": "states.csv",
+      "bytes": 2978,
+      "data_rows": 53,
+      "columns": [
+        "state",
+        "approvals",
+        "approved_usd",
+        "period",
+        "as_of"
+      ],
+      "sha256": "c3f9ea5ebe5da4c53a958b644a219cc3550b6a208bc055c635f1e5b722352e02"
+    }
+  ]
+}
