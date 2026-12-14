@@ -1,6 +1,6 @@
 # SBA 7(a) business acquisition data (SBA Deal Check)
 
-Four free aggregate CSV tables for business buyers, searchers, and researchers comparing SBA 7(a) acquisition lenders. Maintained by [SBA Deal Check (sbadealcheck.com)](https://sbadealcheck.com/acquisition-data) from official [SBA 7(a) FOIA public records](https://data.sba.gov/dataset/7a-504-foia).
+Six free aggregate CSV tables for business buyers, searchers, and researchers comparing SBA 7(a) acquisition lenders. Maintained by [SBA Deal Check (sbadealcheck.com)](https://sbadealcheck.com/acquisition-data) from official [SBA 7(a) FOIA public records](https://data.sba.gov/dataset/7a-504-foia).
 
 From October 1, 2024 through September 30, 2026, 891 lenders recorded 13,526 noncancelled change-of-ownership approvals totaling $16.39 billion. Of these, 8,228 (60.8%) were for $1 million or less across 775 lenders (led by Huntington with 1,153 and Live Oak with 791). That cutoff refers to the gross loan amount; total business purchase price can be higher.
 
@@ -10,6 +10,8 @@ From October 1, 2024 through September 30, 2026, 891 lenders recorded 13,526 non
 | [small.csv](small.csv) | 775 | Same measures for loans of $1 million or less | [Small-deal lender table](https://sbadealcheck.com/acquisition-data#small) |
 | [states.csv](states.csv) | 53 | Approvals by project state or territory | [Approvals by state](https://sbadealcheck.com/acquisition-data/approvals-by-state) |
 | [industries.csv](industries.csv) | 41 | FY 2018 to FY 2021 approvals and reported charge-offs by 6-digit NAICS (n >= 100) | [Charge-offs by industry](https://sbadealcheck.com/acquisition-data/charge-offs-by-industry) |
+| [loan-sizes.csv](loan-sizes.csv) | 4 | Approvals and gross approved dollars across all 4 SBA 7(a) loan size tiers ($350k or less through $3M to $5M) | [Loan size tiers](https://sbadealcheck.com/acquisition-data#loan-sizes) |
+| [state-charge-offs.csv](state-charge-offs.csv) | 52 | FY 2018 to FY 2021 approvals and reported charge-offs by project state or territory (n >= 10; GU and VI suppressed) | [State charge-offs](https://sbadealcheck.com/acquisition-data#state-charge-offs) |
 
 ## Interactive tools and MCP server
 
@@ -25,7 +27,7 @@ Full methodology: [sbadealcheck.com/acquisition-data/methodology](https://sbadea
 - **Snapshot date:** September 30, 2026 (`asof_260930`).
 - **Filtering:** `BusinessAge = 'Change of Ownership'`, excluding `LoanStatus = 'CANCLD'`, positive `GrossApproval`, grouped by **project state**. The recent 24-month window includes 2,413 `COMMIT` records; approval does not establish closing.
 - **Seasoned charge-off denominator:** FY 2018 to FY 2021 change-of-ownership loans in `P I F`, `PIF`, `EXEMPT`, or `CHGOFF` status (20,546 loans nationwide; 8,898 remain `EXEMPT`). Cells with fewer than 10 loans are suppressed on market pages; `industries.csv` includes only industries with `n >= 100`.
-- **Verification:** Run `python3 validate.py` to check columns, totals, dates, and sample sizes across all four tables.
+- **Verification:** Run `python3 validate.py` to check columns, totals, dates, and sample sizes across all six tables.
 - **License:** Underlying SBA files are U.S. Government Works. These aggregate CSV tables and `validate.py` are dedicated to the public domain under [CC0 1.0](LICENSE).
 
 ## Mirrors and DOI
